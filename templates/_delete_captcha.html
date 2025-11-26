@@ -1,0 +1,113 @@
+<!-- Modal confirmación con operación (reutilizable) -->
+<div class="modal fade" id="deleteCaptchaModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Confirmar eliminación</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-3" id="delete-captcha-message">Vas a eliminar este elemento. Esta acción <strong>no se puede deshacer</strong>.</p>
+
+        <p class="mb-3">Para confirmar, resuelve la siguiente operación:</p>
+
+        <div class="text-center mb-3">
+          <div class="small text-muted mb-1">Operación de seguridad</div>
+          <div class="captcha-op d-inline-flex align-items-center justify-content-center">
+            <span id="delete-captcha-op"></span>
+            <span class="ms-1">= ?</span>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-center mb-2">
+          <input id="delete-captcha-input"
+                 type="number"
+                 class="form-control form-control-sm text-center captcha-input"
+                 placeholder="Escribe el resultado">
+        </div>
+
+        <div id="delete-captcha-error" class="text-danger small text-center d-none">Resultado incorrecto. Inténtalo de nuevo.</div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-danger btn-sm" id="delete-captcha-confirm-btn">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Variables compartidas
+  let deleteFormTarget = null;
+  let capA = 0;
+  let capB = 0;
+  let capOp = "+";
+
+  function openDeleteModal(button, label) {
+    // button: el botón (type=button) dentro del form; label: texto a mostrar breve
+    deleteFormTarget = button.closest('form');
+
+    // Generar dos números aleatorios (1 a 9)
+    capA = Math.floor(Math.random() * 9) + 1;
+    capB = Math.floor(Math.random() * 9) + 1;
+
+    // Elegir aleatoriamente la operación
+    const operaciones = ["+", "-", "×", "÷"]; 
+    capOp = operaciones[Math.floor(Math.random() * operaciones.length)];
+
+    // Evitar divisiones no enteras o por cero
+    if (capOp === "÷") {
+      capB = [1,2,3].includes(capB) ? capB : 1 + Math.floor(Math.random() * 3);
+      capA = capB * (1 + Math.floor(Math.random() * 3));
+    }
+
+    // Mostrar datos
+    document.getElementById('delete-captcha-message').textContent = label || 'Vas a eliminar este elemento. Esta acción no se puede deshacer.';
+    document.getElementById('delete-captcha-op').textContent = `${capA} ${capOp} ${capB}`;
+    document.getElementById('delete-captcha-input').value = '';
+    document.getElementById('delete-captcha-error').classList.add('d-none');
+
+    // Mostrar modal
+    const modalEl = document.getElementById('deleteCaptchaModal');
+    const modal = new bootstrap.Modal(modalEl);
+    modal.show();
+  }
+
+  document.getElementById && document.getElementById('delete-captcha-confirm-btn')?.addEventListener('click', function(){
+    const inputEl = document.getElementById('delete-captcha-input');
+    const errorEl = document.getElementById('delete-captcha-error');
+    const valor = parseInt(inputEl.value, 10);
+
+    let esperado;
+    switch (capOp) {
+      case "+": esperado = capA + capB; break;
+      case "-": esperado = capA - capB; break;
+      case "×": esperado = capA * capB; break;
+      case "÷": esperado = Math.floor(capA / capB); break;
+    }
+
+    if (valor === esperado) {
+      if (deleteFormTarget) {
+        // rellenar campos ocultos y enviar
+        const fa = deleteFormTarget.querySelector('input[name="cap_a"]');
+        const fb = deleteFormTarget.querySelector('input[name="cap_b"]');
+        const fop = deleteFormTarget.querySelector('input[name="cap_op"]');
+        const fr = deleteFormTarget.querySelector('input[name="cap_result"]');
+        if (fa) fa.value = capA;
+        if (fb) fb.value = capB;
+        if (fop) fop.value = capOp;
+        if (fr) fr.value = valor;
+        deleteFormTarget.submit();
+        deleteFormTarget = null;
+      }
+      // ocultar modal
+      const modalEl = document.getElementById('deleteCaptchaModal');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      if (modal) modal.hide();
+    } else {
+      errorEl.classList.remove('d-none');
+      inputEl.focus();
+    }
+  });
+</script>

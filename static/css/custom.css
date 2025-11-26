@@ -1,0 +1,104 @@
+:root{
+	--brand-50: #f3fcf6;
+	--brand-100: #e6f8ee;
+	--brand-200: #c8f0d9;
+	--brand-400: #3fbf73;
+	--brand-500: #28a745; /* principal */
+	--brand-600: #1f8f3a;
+	--muted: #6c757d;
+	--card-radius: 1rem;
+}
+
+/* Global card rounding and subtle shadow */
+.card {
+	border-radius: var(--card-radius);
+	box-shadow: 0 6px 18px rgba(34,41,47,0.06);
+}
+
+/* Navbar branding */
+.navbar, header {
+	background: linear-gradient(90deg, var(--brand-50), white 40%);
+}
+.navbar .navbar-brand {
+	color: var(--brand-600) !important;
+	font-weight: 700;
+}
+
+/* Primary buttons use the green brand */
+.btn-primary {
+	background-color: var(--brand-500) !important;
+	border-color: var(--brand-500) !important;
+	color: #fff !important;
+}
+.btn-primary:hover, .btn-primary:focus {
+	background-color: var(--brand-600) !important;
+	border-color: var(--brand-600) !important;
+}
+.btn-outline-primary {
+	color: var(--brand-600) !important;
+	border-color: rgba(40,167,69,0.25) !important;
+}
+.btn-outline-primary:hover {
+	background-color: rgba(40,167,69,0.06) !important;
+}
+
+/* Accent for success-like elements */
+.bg-success-subtle {
+	background-color: var(--brand-50) !important;
+	color: var(--brand-600) !important;
+}
+
+/* Badges and pills */
+.badge-brand {
+	background-color: var(--brand-200);
+	color: var(--brand-600);
+	border: 1px solid rgba(40,167,69,0.08);
+}
+
+/* Cards headers */
+.card-header {
+	background: linear-gradient(90deg, rgba(40,167,69,0.03), transparent);
+	border-bottom: 0;
+}
+
+/* Hero / banner helper */
+.site-hero {
+	border-radius: var(--card-radius);
+	background: linear-gradient(120deg, rgba(40,167,69,0.08), rgba(63,191,115,0.04));
+	padding: 2rem;
+}
+
+/* Notification badge accent */
+#notifBadge.badge {
+	background-color: var(--brand-500) !important;
+	color: #fff !important;
+}
+
+/* Small helpers */
+.text-brand {
+	color: var(--brand-600) !important;
+}
+
+/* Logo tweak */
+.usta-logo {
+	max-height: 52px;
+	border-radius: 8px;
+	padding: 4px;
+	background: linear-gradient(90deg, rgba(40,167,69,0.06), transparent);
+}
+
+/* Forms: input focus accent */
+.form-control:focus {
+	box-shadow: 0 0 0 .15rem rgba(40,167,69,0.12) !important;
+	border-color: var(--brand-500) !important;
+}
+
+/* Make small cards slightly elevated on hover for better UX */
+.card:hover { transform: translateY(-4px); transition: transform .18s ease; }
+
+/* keep toasts readable */
+.toast-body { color: #111; }
+
+/* keep previous small rule for cards */
+/* card border radius already applied above */
+
